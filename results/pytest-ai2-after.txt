@@ -3,10 +3,12 @@ platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0
 rootdir: /home/bambar/lab13/starter
 configfile: pyproject.toml
 plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.15.1
-collected 103 items
+collected 218 items
 
-tests_ai2/test_ai2.py .................................................. [ 48%]
-.........................x....x.............xxxx....x                    [100%]
+tests_ai2/test_ai2.py .................................................. [ 22%]
+.........................x....x.............xxxx....x                    [ 47%]
+tests_ai2/test_ai2_gaps.py ........................................x.... [ 67%]
+.......................................xxxx.........x..xxxxx..........   [100%]
 
 ================================ tests coverage ================================
 _______________ coverage: platform linux, python 3.14.4-final-0 ________________
@@ -17,4 +19,4 @@ calc.py      39      0     30      0   100%
 -----------------------------------------------------
 TOTAL        39      0     30      0   100%
 Coverage JSON written to file results/cov-ai2-after.json
-======================== 96 passed, 7 xfailed in 0.16s =========================
+======================= 200 passed, 18 xfailed in 0.26s ========================
