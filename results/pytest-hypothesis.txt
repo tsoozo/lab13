@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/bambar/lab13/starter
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.15.1
+collected 11 items
+
+tests_hypothesis/test_properties.py ..........x                          [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39     11     30      5    68%   24, 41, 47, 50-56, 63
+-----------------------------------------------------
+TOTAL        39     11     30      5    68%
+Coverage JSON written to file results/cov-hypothesis.json
+======================== 10 passed, 1 xfailed in 0.59s =========================
