@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/bambar/lab13/starter
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.15.1
+collected 11 items
+
+tests_hypothesis/test_properties.py .......F...                          [100%]
+
+=================================== FAILURES ===================================
+________________________ test_total_error_contract[lab] ________________________
+
+field = 'lab'
+
+    @pytest.mark.parametrize("field", list(LIMITS))
+>   @given(data=st.data())  # алдааны гэрээ: талбар бүрийг тусад нь мужаас гаргана
+                   ^^^^^^^^
+
+tests_hypothesis/test_properties.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+field = 'lab', data = data(...)
+
+    @pytest.mark.parametrize("field", list(LIMITS))
+    @given(data=st.data())  # алдааны гэрээ: талбар бүрийг тусад нь мужаас гаргана
+    def test_total_error_contract(field, data):
+        args = {k: data.draw(st.integers(0, v)) for k, v in LIMITS.items()}
+        args[field] = data.draw(st.one_of(st.integers(-100, -1), st.integers(LIMITS[field] + 1, 200)))
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_error_contract(
+E           # The test always failed when commented parts were varied together.
+E           field='lab',
+E           data=data(...),
+E       )
+E       Draw 1: 0  # or any other generated value
+E       Draw 2: 0  # or any other generated value
+E       Draw 3: 0  # or any other generated value
+E       Draw 4: 0  # or any other generated value
+E       Draw 5: 0  # or any other generated value
+E       Draw 6: 41
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               /home/bambar/lab13/starter/calc.py:64
+
+tests_hypothesis/test_properties.py:43: Failed
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_error_contract[lab] - ...
+========================= 1 failed, 10 passed in 1.07s =========================
