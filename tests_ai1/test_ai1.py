@@ -170,3 +170,75 @@ def test_total_score_boolean_values(args):
 ])
 def test_total_score_result_range(args):
     assert 0 <= calc.total_score(*args) <= 100
+
+
+# ===== Давталт 1 (ChatGPT): хамралтаар хэмжигддэггүй цоорхой =====
+XF_LAB = pytest.mark.xfail(strict=True, reason="calc.py лабыг >50 гэж шалгадаг, спект 0-40")
+
+
+@pytest.mark.parametrize("score, expected", [
+    (59.999999, "F"), (60.000001, "D"), (69.999999, "D"), (70.000001, "C"),
+    (79.999999, "C"), (80.000001, "B"), (89.999999, "B"), (90.000001, "A"), (99.999999, "A"),
+])
+def test_it_letter_grade_float_precision(score, expected):
+    assert calc.letter_grade(score) == expected
+
+
+@pytest.mark.parametrize("score", [float("inf"), -float("inf")])
+def test_it_letter_grade_infinite(score):
+    with pytest.raises(ValueError):
+        calc.letter_grade(score)
+
+
+@pytest.mark.parametrize("score", [0.0, 60.0, 70.0, 80.0, 90.0, 100.0])
+def test_it_letter_grade_int_float_equiv(score):
+    assert calc.letter_grade(int(score)) == calc.letter_grade(score)
+
+
+@pytest.mark.parametrize("scores", [[89.999999, 79.999999], [90.000001, 80.000001], [59.999999, 60.000001]])
+def test_it_gpa_float_precision(scores):
+    assert 0 <= calc.gpa(scores) <= 4
+
+
+def test_it_gpa_int_float_equiv():
+    assert calc.gpa([0, 60, 70, 80, 90, 100]) == calc.gpa([0.0, 60.0, 70.0, 80.0, 90.0, 100.0])
+
+
+@pytest.mark.parametrize("gpa_val, credits, expected", [
+    (3.799999, 15, 70), (3.800001, 15, 100), (3.399999, 12, 50),
+    (3.400001, 12, 70), (2.999999, 20, 0), (3.000001, 0, 50),
+])
+def test_it_scholarship_float_boundaries(gpa_val, credits, expected):
+    assert calc.scholarship(gpa_val, credits, False) == expected
+
+
+def test_it_scholarship_result_invariant():
+    for g in [0, 1, 2, 3, 3.4, 3.8, 4]:
+        for c in [0, 1, 11, 12, 14, 15, 30]:
+            for v in [True, False]:
+                assert calc.scholarship(g, c, v) in (0, 50, 70, 100)
+
+
+@XF_LAB
+@pytest.mark.parametrize("args", [
+    (10, 40.000001, 10, 10, 30), (10, 40.01, 10, 10, 30), (10, 40.5, 10, 10, 30),
+    (10, 41, 10, 10, 30), (10, 50, 10, 10, 30),
+])
+def test_it_total_score_lab_must_not_exceed_40(args):
+    with pytest.raises(ValueError):
+        calc.total_score(*args)
+
+
+@pytest.mark.parametrize("args", [
+    (9.999999, 39.999999, 9.999999, 9.999999, 29.999999),
+    (0.000001, 0.000001, 0.000001, 0.000001, 0.000001),
+    (5.5, 20.25, 5.5, 5.5, 15.5),
+])
+def test_it_total_score_fractional(args):
+    r = calc.total_score(*args)
+    assert math.isfinite(r) and 0 <= r <= 100
+
+
+@pytest.mark.parametrize("args", [(0, 0, 0, 0, 0), (10, 40, 10, 10, 30), (5, 20, 5, 5, 15), (10, 0, 0, 0, 30), (0, 40, 10, 10, 0)])
+def test_it_total_score_int_float_equiv(args):
+    assert calc.total_score(*args) == pytest.approx(calc.total_score(*(float(a) for a in args)))
