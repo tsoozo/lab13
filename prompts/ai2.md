@@ -1,5 +1,5 @@
 # AI 2 — Claude
-- Загвар: Claude (claude.ai)
+- Загвар: Claude (claude.ai, 2026-12 сарын хувилбар)
 - Огноо: 2026-12-15
 
 ## Prompt

@@ -24,7 +24,7 @@ pytest-cov==7.1.0
 - `test_0`: `gpa([54.68, True])` → 0.0 гэж assert хийсэн. `True` нь int (=1) тул F болж байгааг Pynguin "зөв" гэж бичсэн. Хүн ийм оролт сонгохгүй, спектээс биш одоогийн гаралтаас assertion гаргадаг.
 - `test_4`: `scholarship(3.8, credits=True, False)` → 50. Кредит `True`=1 учир 100 биш 50 болсон. Хамралтад тусалсан ч утга учиртай шалгалт биш.
 - `test_3`: `gpa(b"...")` (bytes) → TypeError/ValueError хүлээсэн. Санамсаргүй төрлүүдээр алдааны салааг хамруулдаг.
-- `test_5` set-ийн дараалал hash seed-ээс хамаарч ValueError эсвэл TypeError өгдөг тул тогтворгүй байсан. `pytest.raises((ValueError, TypeError))` болгож тогтворжуулсан.
+- `test_5` set-ийн дараалал hash seed-ээс хамаарч ValueError эсвэл TypeError өгдөг тул тогтворгүй байсан. `pytest.raises((ValueError, TypeError))` болгож тогтворжуулсан. Ижил шалтгаанаар (буруу төрлийн оролтод ValueError эсвэл TypeError гарах нь Python-ы хувилбар, дарааллаас хамаардаг) Pynguin-ий бүх `pytest.raises(ValueError)`-ийг (19 газар) `(ValueError, TypeError)` болгосон. Хамралт өөрчлөгдөөгүй.
 
 **xfail:** `test_23` нь `scholarship(gpa_val=lambda..., credits=complex(...))` гэж дуудсан. `lambda < 0` харьцуулалт TypeError өгдөг тул Pynguin `xfail(strict=True)` тавьсан. Энэ нь кодын алдаа биш, утгагүй оролт юм.
 
@@ -61,7 +61,7 @@ Prompt: `prompts/ai1.md` (ChatGPT), `prompts/ai2.md` (Claude).
 |Арга|Line|Branch|Алдаа олсон уу|
 |-|-|-|-|
 |Pynguin|97.4%|96.7%|Үгүй|
-|Hypothesis|71.8%|63.3%|Тийм (lab=41)|
+|Hypothesis|74.4%|66.7%|Тийм (lab=41)|
 |AI 1 (ChatGPT)|100%|100%|Тийм (lab=40.01)|
 |AI 2 (Claude)|100%|100%|Тийм (7 тест)|
 
