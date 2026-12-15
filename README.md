@@ -46,7 +46,13 @@ Prompt: `prompts/ai1.md` (ChatGPT), `prompts/ai2.md` (Claude).
 |ChatGPT|gpa(\[89.99,79.99,69.99,59.99]) хүлээгдэх 2.5|AI буруу тооцсон, зөв нь 1.5|Зассан|
 |ChatGPT|gpa(\[False, True]) хүлээгдэх 0.5|True=1 → F, зөв нь 0.0|Зассан|
 |ChatGPT|total\_score(0, 40.01, …) ValueError|Кодын алдаа (lab>50)|xfail(strict)|
+|ChatGPT (давталт)|lab 40.000001…50 (5 тест)|Кодын алдаа (lab>50)|xfail(strict)|
+|ChatGPT (давталт)|NaN → ValueError шаардсан|Спект NaN-ийг заагаагүй|Хассан (AI таамаглал)|
+|ChatGPT (давталт)|float хил, int/float эквивалент, инвариант|Зөв|Нэмсэн|
 |Claude|lab 40.01/41/45/50, above\_max\[lab], random|Кодын алдаа (lab>50)|7 тест xfail(strict)|
+|Claude (давталт)|lab хил, 4 төрөл, 16807 хослолын инвариант (11 тест)|Кодын алдаа (lab>50)|xfail(strict)|
+|Claude (давталт)|NaN → ValueError, scholarship(credits=inf) (11 тест)|Спект NaN-ийг заагаагүй, credits 0+|Хассан (AI таамаглал)|
+|Claude (давталт)|nextafter хил, Decimal/Fraction, gpa→scholarship|Зөв|Нэмсэн|
 
 Хамралт: ChatGPT өмнө/дараа 100%/100%, Claude өмнө/дараа 100%/100%.
 
