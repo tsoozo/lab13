@@ -49,3 +49,8 @@ def test_total_error_contract(field, data):
 def test_total_lab_upper_bound(lab):
     with pytest.raises(ValueError):
         calc.total_score(0, lab, 0, 0, 0)
+
+@given(lab=st.integers(-100, -1))
+def test_total_lab_lower_bound(lab):
+    with pytest.raises(ValueError):
+        calc.total_score(0, lab, 0, 0, 0)

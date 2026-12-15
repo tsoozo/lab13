@@ -20,12 +20,22 @@ pytest-cov==7.1.0
 * xfail: Pynguin буруу төрлийн оролт (TypeError) үүсгэсэн тест дээр xfail тавьсан.
 * 53-р мөр хамрагдаагүй.
 
+**Ажиглалт:**
+- `test_0`: `gpa([54.68, True])` → 0.0 гэж assert хийсэн. `True` нь int (=1) тул F болж байгааг Pynguin "зөв" гэж бичсэн. Хүн ийм оролт сонгохгүй, спектээс биш одоогийн гаралтаас assertion гаргадаг.
+- `test_4`: `scholarship(3.8, credits=True, False)` → 50. Кредит `True`=1 учир 100 биш 50 болсон. Хамралтад тусалсан ч утга учиртай шалгалт биш.
+- `test_3`: `gpa(b"...")` (bytes) → TypeError/ValueError хүлээсэн. Санамсаргүй төрлүүдээр алдааны салааг хамруулдаг.
+- `test_5` set-ийн дараалал hash seed-ээс хамаарч ValueError эсвэл TypeError өгдөг тул тогтворгүй байсан. `pytest.raises((ValueError, TypeError))` болгож тогтворжуулсан.
+
+**xfail:** `test_23` нь `scholarship(gpa_val=lambda..., credits=complex(...))` гэж дуудсан. `lambda < 0` харьцуулалт TypeError өгдөг тул Pynguin `xfail(strict=True)` тавьсан. Энэ нь кодын алдаа биш, утгагүй оролт юм.
+
+**Хамралтын тухай:** 97.4% хамралт нь бараг бүх мөр ажилласан гэсэн үг боловч assertion-ууд спект биш кодын одоогийн гаралтаас үүссэн. Тиймээс `lab > 50` алдааг "зөв" гэж баталгаажуулж, олоогүй. Өндөр хамралт ≠ алдаагүй.
+
 ## B. Hypothesis
 
 * 4 төрлийн 7+ шинж чанар: oracle (letter\_grade), монотон чанар, муж (gpa, total\_score), инвариант (gpa давталт), алдааны гэрээ (талбар бүрийг тусад нь мужаас гаргах).
 * Сөрөг жишээ: `total\_score(att=0, lab=41, quiz1=0, quiz2=0, exam=0)` ValueError өгөхгүй (`results/hypothesis-bug.txt`). Спект лаб 0-40, код `lab > 50`.
 * B2: `@example(lab=41)` + `@pytest.mark.xfail(strict=True)`-ээр тогтоосон.
-* Хамралт: Line 28/39 = 71.8%, Branch 19/30 = 63.3% (`results/cov-hypothesis.json`).
+* Хамралт: Line 29/39 = 74.4%, Branch 20/30 = 66.7% (`results/cov-hypothesis.json`).
 
 ## C. AI тест
 
